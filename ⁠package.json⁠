@@ -1,0 +1,6 @@
+{
+  "name": "zerox-whitelist",
+  "private": true,
+  "type": "module",
+  "dependencies": {}
+}
