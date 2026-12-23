@@ -1,0 +1,16 @@
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ ok: false, error: "method not allowed" });
+  }
+
+  const { email, password, name } = req.body || {};
+  if (!email || !password) {
+    return res.status(400).json({ ok: false, error: "email and password required" });
+  }
+
+  // หมายเหตุ: ตอนขึ้นจริงให้ต่อ Database (เช่น Supabase / Upstash / Neon)
+  return res.status(501).json({
+    ok: false,
+    error: "register endpoint requires a connected database"
+  });
+}
