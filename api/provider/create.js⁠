@@ -1,0 +1,36 @@
+import crypto from "crypto";
+
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ ok: false, error: "method not allowed" });
+  }
+
+  const token = req.headers["x-session"];
+  if (!token) {
+    return res.status(401).json({ ok: false, error: "unauthorized" });
+  }
+
+  const { name, script, logoId, keyless } = req.body || {};
+  if (!name || !script) {
+    return res.status(400).json({ ok: false, error: "name and script required" });
+  }
+
+  const slug =
+    String(name)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "") +
+    "-" +
+    crypto.randomBytes(2).toString("hex");
+
+  const host = req.headers["x-forwarded-host"] || req.headers.host || "localhost";
+  const proto = req.headers["x-forwarded-proto"] || "https";
+
+  return res.status(200).json({
+    ok: true,
+    slug,
+    keyless: Boolean(keyless),
+    logoId: logoId || "",
+    loaderUrl: `${proto}://${host}/api/v1/loader/${slug}.lua`
+  });
+}
