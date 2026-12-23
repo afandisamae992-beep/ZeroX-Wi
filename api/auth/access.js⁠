@@ -1,0 +1,14 @@
+export default async function handler(req, res) {
+  const token = req.headers["x-session"];
+  if (!token) {
+    return res.status(401).json({ ok: false, error: "unauthorized" });
+  }
+
+  // ตัวอย่างโครงสร้างตอบกลับ (ตอนขึ้นจริงให้ตรวจ token จาก DB/JWT)
+  return res.status(200).json({
+    ok: true,
+    email: process.env.ADMIN_USER || "ZeroX",
+    role: "super",
+    hasAccess: true
+  });
+}
