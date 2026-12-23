@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/v1/loader/:slug.lua", "destination": "/api/v1/loader/[slug]" }
+  ]
+}
